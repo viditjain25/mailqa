@@ -17,7 +17,9 @@
   "files": [
     "dist",
     "skills",
+    "action.yml",
     "README.md",
+    "CONTRIBUTING.md",
     "LICENSE"
   ],
   "scripts": {

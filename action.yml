@@ -1,0 +1,16 @@
+name: 'mailqa'
+description: 'Audit rendered transactional HTML emails for Gmail/Outlook compatibility, broken links, and unrendered templates'
+inputs:
+  path:
+    description: 'HTML email file or directory to audit'
+    required: true
+  format:
+    description: 'Output format (text or json)'
+    required: false
+    default: 'text'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run mailqa check
+      shell: bash
+      run: npx --yes mailqa@latest check "${{ inputs.path }}" --format "${{ inputs.format }}"
