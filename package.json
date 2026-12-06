@@ -1,0 +1,52 @@
+{
+  "name": "mailqa",
+  "version": "0.1.0",
+  "description": "Zero-dependency local SMTP sandbox and email template QA CLI for developers and AI agents (no Mailtrap/Docker required).",
+  "type": "module",
+  "bin": {
+    "mailqa": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "prepublishOnly": "bun run build && bun test"
+  },
+  "keywords": [
+    "email",
+    "smtp",
+    "mailtrap",
+    "qa",
+    "testing",
+    "cli",
+    "ai-agents",
+    "deliverability"
+  ],
+  "author": "Vidit Jain <viditjain180@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/viditjain25/mailqa.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
